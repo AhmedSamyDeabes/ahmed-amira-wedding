@@ -88,7 +88,7 @@ img,svg{max-width:100%}
 .gate-kicker{margin:0;display:flex;align-items:center;gap:12px;font-size:15px;letter-spacing:2px;color:var(--ink)}
 .gate-kicker::before,.gate-kicker::after{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--blush))}
 .gate-kicker::before{transform:scaleX(-1)}
-.gate-names{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(38px,11vw,56px);line-height:1.25;color:var(--ink-strong);
+.gate-names{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(38px,11vw,56px);line-height:1.2;color:var(--ink-strong);
   text-shadow:0 1px 0 #fff,0 3px 6px rgba(80,70,60,.2);text-wrap:balance}
 .gate-names span{color:var(--blush);font-size:.6em;margin-inline:8px}
 .gate-date{margin:-8px 0 6px;font-size:15px;letter-spacing:.5px;color:var(--ink)}
@@ -148,13 +148,13 @@ img,svg{max-width:100%}
   background:radial-gradient(ellipse at 50% 48%,#f8f7f5 0%,#eeece9 55%,#dedad5 100%);color:#8e877f}
 .card svg#deco{position:absolute;inset:0;width:540px;height:960px}
 .content{position:absolute;left:50px;right:50px;top:262px;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center}
-.dua{font-family:var(--display);font-weight:700;font-size:24px;color:#a29a91;text-shadow:0 1px 0 #fff,0 2px 3px rgba(80,70,60,.2)}
+.dua{font-family:var(--display);font-weight:700;font-size:22px;color:#a29a91;text-shadow:0 1px 0 #fff,0 2px 3px rgba(80,70,60,.2)}
 .small{font-size:15px;letter-spacing:1px;margin-top:18px}
 .invite{font-size:17px;font-weight:500;margin-top:6px;letter-spacing:.5px}
 .names{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;width:100%}
 .person{display:flex;flex-direction:column;align-items:center}
 .role{font-size:14px;letter-spacing:2px;color:#a59e96}
-.nm{font-family:var(--display);font-size:52px;line-height:1.3;color:#9a9189;text-shadow:0 1px 0 #fff,0 3px 6px rgba(80,70,60,.22)}
+.nm{font-family:var(--display);font-size:56px;line-height:1.3;color:#9a9189;text-shadow:0 1px 0 #fff,0 3px 6px rgba(80,70,60,.22)}
 .mid{display:flex;flex-direction:column;align-items:center;padding:0 6px}
 .mid .and{font-family:var(--display);font-size:30px;color:#c79c98;line-height:1}
 .mid i{display:block;width:1px;height:22px;background:#cbbfb6}
@@ -165,16 +165,16 @@ img,svg{max-width:100%}
 .col .ic{width:24px;height:24px;color:#9d958d;margin-bottom:4px}
 .col .ic svg{width:100%;height:100%}
 .col b{font-weight:500;font-size:15px;color:#8a827a}
-.col span{font-size:13px;color:#9e978f;line-height:1.5}
+.col span{font-size:14px;color:#9e978f;line-height:normal}
 .col span:empty{display:none}
-.close{margin-top:30px;font-family:var(--display);font-weight:700;font-size:24px;color:#a29a91;text-shadow:0 1px 0 #fff,0 2px 3px rgba(80,70,60,.2)}
+.close{margin-top:30px;font-family:var(--display);font-weight:700;font-size:23px;color:#a29a91;text-shadow:0 1px 0 #fff,0 2px 3px rgba(80,70,60,.2)}
 
 /* حركات الكارت، بتبدأ لما الظرف يتفتح */
 .grow{transform-box:fill-box;transform-origin:center}
 .play .grow{animation:bloom 1.5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
 @keyframes bloom{from{opacity:0;transform:scale(.15) rotate(-30deg)}to{opacity:1;transform:none}}
 .play .rise{animation:rise 1s ease-out both;animation-delay:var(--d,0s)}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
 .play .write{animation:write 1.8s cubic-bezier(.4,.1,.3,1) both;animation-delay:var(--d,0s)}
 @keyframes write{from{clip-path:inset(-30% 0 -30% 100%)}to{clip-path:inset(-30% -12% -30% -12%)}}
 
@@ -205,11 +205,11 @@ img,svg{max-width:100%}
 
 /* ---------- التفاصيل ---------- */
 .drow{display:flex;align-items:center;gap:14px}
-.dic{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--blush)}
+.dic{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--blush);line-height:1}
 .dic svg{width:22px;height:22px}
 .drow div{display:flex;flex-direction:column;min-width:0}
 .drow b{font-size:17px;font-weight:500;color:var(--ink-strong)}
-.drow span{font-size:14px;line-height:1.5}
+.drow span{font-size:14px;line-height:normal}
 .drow span:empty{display:none}
 .actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:4px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 12px;border-radius:999px;
@@ -229,14 +229,14 @@ img,svg{max-width:100%}
 .sign strong{font-family:var(--display);font-weight:400;font-size:34px;color:var(--ink-strong)}
 
 /* ---------- ظهور عند التمرير ---------- */
-.sr{opacity:0;transform:var(--from,none);
-  transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),filter .9s ease,clip-path 1.8s cubic-bezier(.4,.1,.3,1);
-  transition-delay:calc(var(--i,0)*110ms);will-change:opacity,transform}
-.sr.in{opacity:1;transform:none;filter:none}
-[data-reveal="up"]{--from:translateY(34px) scale(.98)}
-[data-reveal="side"]{--from:translateX(40px)}
-[data-reveal="zoom"]{--from:scale(.8)}
-[data-reveal="blur"].sr{--from:translateY(10px);filter:blur(6px)}
+.sr{opacity:0;translate:var(--tx,0) var(--ty,0);scale:var(--sc,1);filter:var(--filt,none);
+  transition:opacity .9s ease,translate 1.1s cubic-bezier(.2,.8,.2,1),scale 1.1s cubic-bezier(.2,.8,.2,1),filter .9s ease;
+  transition-delay:calc(var(--i,0)*110ms);will-change:opacity,translate,scale}
+.sr.in{opacity:1;translate:0 0;scale:1;filter:none}
+[data-reveal="up"]{--ty:46px;--sc:.955;--filt:blur(5px)}
+[data-reveal="side"]{--tx:48px;--sc:.97;--filt:blur(4px)}
+[data-reveal="zoom"]{--sc:.76;--filt:blur(4px)}
+[data-reveal="blur"].sr{--ty:14px;filter:blur(8px)}
 [data-reveal="blur"].sr.in{filter:none}
 [data-reveal="write"].sr{opacity:1;clip-path:inset(-30% 0 -30% 100%)}
 [data-reveal="write"].sr.in{clip-path:inset(-30% -12% -30% -12%)}
@@ -293,7 +293,7 @@ img,svg{max-width:100%}
 @keyframes wish-in{from{opacity:0;transform:translateY(10px)}}
 
 /* ---------- بتلات ---------- */
-#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
 @media (prefers-reduced-motion:reduce){
   .play .grow,.play .rise,.play .write,.gate-hint svg,.scroll-hint svg,.wish,.tile.sr.in b{animation:none}
@@ -318,7 +318,7 @@ img,svg{max-width:100%}
 
   <p class="gate-kicker in fade" style="--d:.15s">دعوة زفاف</p>
   <h1 class="gate-names in fade" style="--d:.3s">أحمد <span>و</span> أميرة</h1>
-  <p class="gate-date in fade" style="--d:.45s">الخميس<span>•</span>11 مارس 2027</p>
+  <p class="gate-date in fade" style="--d:.5s">الخميس<span>•</span>11 مارس 2027</p>
 
   <button id="env" class="env in" type="button" aria-label="افتح الدعوة" style="--d:.6s">
     <span class="env-back"></span>
@@ -386,7 +386,7 @@ img,svg{max-width:100%}
         <div class="names">
           <div class="person"><span class="role rise" style="--d:1.3s">العريس</span><span class="nm write" style="--d:1.5s">أحمد</span></div>
           <div class="mid rise" style="--d:2.4s"><i></i><span class="and">و</span><i></i></div>
-          <div class="person"><span class="role rise" style="--d:1.3s">العروسة</span><span class="nm write" style="--d:2.6s">أميرة</span></div>
+          <div class="person"><span class="role rise" style="--d:1.3s">العروسة</span><span class="nm write" style="--d:4.1s">أميرة</span></div>
         </div>
         <div class="when rise" style="--d:3.4s">وذلك بمشيئة الله تعالى يوم الخميس</div>
         <div class="info">
@@ -437,10 +437,10 @@ img,svg{max-width:100%}
     <div class="drow" data-reveal="side" style="--i:2"><span class="dic" data-icon="cal"></span><div><b>الخميس 11 مارس 2027</b><span>3 شوال 1448 هـ</span></div></div>
     <div class="drow" data-reveal="side" style="--i:3"><span class="dic" data-icon="clock"></span><div><b>الساعة 9 مساءً</b><span>بتوقيت القاهرة</span></div></div>
     <div class="drow" data-reveal="side" style="--i:4"><span class="dic" data-icon="venue"></span><div><b>أمام المنزل</b><span>كفر هلال – بركة السبع، المنوفية</span></div></div>
-    <div class="actions" data-reveal="up" style="--i:6">
-      <a class="btn primary" id="mapLink" href="https://maps.app.goo.gl/QWXCJpdRdTJodbXw8?g_st=ac" target="_blank" rel="noopener"><span data-icon="pin"></span>افتح اللوكيشن</a>
-      <button class="btn" id="calBtn" type="button"><span data-icon="cal"></span>أضف للتقويم</button>
-      <button class="btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>شارك الدعوة</button>
+    <div class="actions">
+      <a class="btn primary" data-reveal="up" id="mapLink" href="https://maps.app.goo.gl/QWXCJpdRdTJodbXw8?g_st=ac" target="_blank" rel="noopener"><span data-icon="pin"></span>افتح اللوكيشن</a>
+      <button class="btn" data-reveal="up" id="calBtn" type="button"><span data-icon="cal"></span>أضف للتقويم</button>
+      <button class="btn" data-reveal="up" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>شارك الدعوة</button>
     </div>
     <p class="note" id="mapNote" role="status"></p>
   </section>
@@ -450,12 +450,12 @@ img,svg{max-width:100%}
   <section class="block wishes" aria-labelledby="wishTitle" data-reveal="up">
     <h2 id="wishTitle" data-reveal="blur" style="--i:2">دفتر التهاني</h2>
     <p class="wish-sub" data-reveal="up" style="--i:3">اكتب دعوة أو تهنئة لأحمد وأميرة</p>
-    <form id="wishForm" class="wish-form" data-reveal="up" style="--i:4" novalidate>
+    <form id="wishForm" class="wish-form" novalidate>
       <label class="sr-only" for="wishName">اسمك</label>
-      <input id="wishName" name="name" maxlength="40" placeholder="اسمك" autocomplete="name">
+      <input id="wishName" data-reveal="up" name="name" maxlength="40" placeholder="اسمك" autocomplete="name">
       <label class="sr-only" for="wishText">التهنئة</label>
-      <textarea id="wishText" name="text" maxlength="400" rows="3" placeholder="اكتب تهنئتك أو دعوتك للعروسين…"></textarea>
-      <div class="wish-row">
+      <textarea id="wishText" data-reveal="up" name="text" maxlength="400" rows="3" placeholder="اكتب تهنئتك أو دعوتك للعروسين…"></textarea>
+      <div class="wish-row" data-reveal="up">
         <span class="wish-count" id="wishCount">0 / 400</span>
         <button class="btn primary" type="submit" id="wishSend">أرسل التهنئة</button>
       </div>
@@ -516,8 +516,8 @@ img,svg{max-width:100%}
   };
 
   const KINDS = {
-    peony: { layers: [[8, 1, 0.62, 0], [7, 0.76, 0.6, 24], [6, 0.52, 0.54, 9]], centerR: 0.18 },
-    star:  { layers: [[7, 1, 0.5, 0], [6, 0.66, 0.46, 26]], centerR: 0.14 },
+    peony: { layers: [[9, 1, 0.62, 0], [8, 0.78, 0.6, 24], [7, 0.55, 0.56, 10]], centerR: 0.16 },
+    star:  { layers: [[8, 1, 0.5, 0], [7, 0.7, 0.46, 26], [6, 0.44, 0.42, 12]], centerR: 0.13 },
     five:  { layers: [[5, 1, 0.72, 0], [5, 0.6, 0.6, 36]], centerR: 0.2 },
   };
 
@@ -656,9 +656,10 @@ const CONFIG = {
       { pts: [[530, 130], [544, 220], [528, 300], [500, 345]], leaves: 2, seed: 6 },
     ],
     flowers: [
-      [262, 92, 30, 50, 'star', 21], [14, 190, 40, 0, 'peony', 22],
-      [178, 34, 46, 40, 'five', 11], [118, 140, 26, 15, 'star', 12], [330, 18, 54, 0, 'peony', 13],
-      [62, 52, 70, 8, 'star', 14], [442, 110, 74, 22, 'star', 15], [512, 262, 58, 0, 'peony', 16],
+      [262, 92, 32, 50, 'star', 21], [14, 190, 44, 0, 'peony', 22],
+      [178, 34, 50, 40, 'five', 11], [118, 140, 28, 15, 'star', 12], [330, 18, 58, 0, 'peony', 13],
+      [62, 52, 74, 8, 'star', 14], [442, 110, 78, 22, 'star', 15], [512, 262, 60, 0, 'peony', 16],
+      [96, 128, 30, 20, 'five', 17], [452, 60, 34, 0, 'star', 18],
     ],
   };
   function drawBand(flip) {
@@ -697,8 +698,9 @@ const CONFIG = {
     ].forEach(([pts, leaves, seed]) => {
       G.stem(pts.map(([x, y]) => m(x, y)), { leaves, leafSize: 34, seed: seed + (fx ? 40 : 0) + (fy ? 20 : 0) });
     });
-    [[206, 30, 46, 10, 'star', 11], [128, 22, 26, 30, 'five', 12], [228, 120, 32, 0, 'peony', 13],
-     [168, 76, 18, 20, 'star', 14], [96, 12, 12, 40, 'five', 15]]
+    [[206, 30, 50, 10, 'star', 11], [128, 22, 30, 30, 'five', 12], [228, 120, 36, 0, 'peony', 13],
+     [168, 76, 20, 20, 'star', 14], [96, 12, 14, 40, 'five', 15], [176, 118, 26, 15, 'five', 16],
+     [242, 62, 30, 0, 'peony', 17]]
       .forEach(([x, y, r, rot, t, seed]) => {
         const [X, Y] = m(x, y);
         G.flower(X, Y, r, rot + (fx ? 30 : 0) + (fy ? 15 : 0), t, seed + (fx ? 40 : 0) + (fy ? 20 : 0));
@@ -720,11 +722,11 @@ const CONFIG = {
   E.flower(340, 236, 34, 0, 'peony', 5);
 
   // فواصل الأقسام: غصن صغير في النص
-  document.querySelectorAll('.divider svg').forEach((svg) => {
+  document.querySelectorAll('.divider svg').forEach((svg, i) => {
     const G = Flora(svg);
-    G.leaf(30, 38, 20, 62);
-    G.leaf(50, 38, 20, -62);
-    G.flower(40, 34, 12, 0, 'five', 33);
+    G.leaf(40, 40, 30, 70 + i * 7);
+    G.leaf(40, 40, 30, -70 - i * 7);
+    G.flower(40, 40, 22, i * 23, i % 2 ? 'peony' : 'star', 60 + i);
   });
 
   /* ---------------- مقياس الكارت ---------------- */
@@ -743,18 +745,25 @@ const CONFIG = {
   function openInvite() {
     if (opened) return;
     opened = true;
-    gate.classList.add('opening');
+    const k = reduce ? 0.05 : 1;
     env.classList.add('open');
     env.setAttribute('aria-expanded', 'true');
-    setTimeout(() => env.classList.add('flap-behind'), 450);
-    setTimeout(() => env.classList.add('rise'), 620);
+    gate.classList.add('opening');
+    try { if (navigator.vibrate) navigator.vibrate([14, 60, 22]); } catch (e) { /* مش مدعوم */ }
+    // نبضة زهور من الختم، وبعدها اتنين صغيرين زي المرجع
+    const r = env.getBoundingClientRect();
+    setTimeout(() => bloomAt(r.left + r.width / 2, r.top + r.height * 0.62, 1), 380);
+    setTimeout(() => bloomAt(r.left + r.width * 0.18, r.top + r.height * 0.15, 0.55), 700);
+    setTimeout(() => bloomAt(r.left + r.width * 0.82, r.top + r.height * 0.15, 0.55), 820);
+    setTimeout(() => env.classList.add('flap-behind'), 550 * k);
+    setTimeout(() => env.classList.add('rise'), 900 * k);
     setTimeout(() => {
       gate.classList.add('gone');
       document.body.classList.remove('locked');
       card.classList.add('play');
-      document.querySelectorAll('#main .sr').forEach((n) => n.classList.add('in'));
-    }, reduce ? 60 : 1250);
-    setTimeout(() => { gate.hidden = true; }, reduce ? 200 : 2200);
+      startPetals();
+    }, 2000 * k);
+    setTimeout(() => gate.remove(), 3000 * k);
   }
   env.addEventListener('click', openInvite);
   gate.addEventListener('keydown', (e) => {
@@ -764,6 +773,14 @@ const CONFIG = {
   /* ---------------- الظهور عند التمرير ---------------- */
   const targets = [...document.querySelectorAll('[data-reveal]')];
   targets.forEach((n) => n.classList.add('sr'));
+  // كل عنصر في القسم بياخد ترتيبه، فالظهور بييجي واحد ورا التاني مش القسم كله مرة واحدة
+  const groups = new Map();
+  targets.forEach((n) => {
+    const g = n.closest('.block, .sign, .card-wrap, .divider, .wishes, .page') || document.body;
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(n);
+  });
+  groups.forEach((list) => list.forEach((n, i) => n.style.setProperty('--i', Math.min(i, 9))));
   // كلمات الآية تتظهر واحدة ورا التانية (نقسم النص بس، من غير ما نلمس علامات التزويق)
   const ayahP = $('ayahText');
   const verseEl = ayahP && ayahP.querySelector('.v');
@@ -779,6 +796,17 @@ const CONFIG = {
       }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 })
     : null;
   targets.forEach((n) => (io ? io.observe(n) : n.classList.add('in')));
+  // شبكة أمان: أي عنصر فات عليه المراقب وعدّى في الشاشة يتكشف برضه
+  let netTimer = null;
+  addEventListener('scroll', () => {
+    clearTimeout(netTimer);
+    netTimer = setTimeout(() => {
+      document.querySelectorAll('.sr:not(.in)').forEach((n) => {
+        const r = n.getBoundingClientRect();
+        if (r.top < innerHeight * 0.95 && r.bottom > 0) n.classList.add('in');
+      });
+    }, 120);
+  }, { passive: true });
 
   const hint = $('scrollHint');
   addEventListener('scroll', () => {
@@ -797,10 +825,11 @@ const CONFIG = {
         audio.pause();
       }
     });
-    audio.addEventListener('play', () => { ayahBtn.setAttribute('aria-pressed', 'true'); setLabel('إيقاف مؤقت'); });
+    audio.addEventListener('play', () => { ayahBtn.setAttribute('aria-pressed', 'true'); setLabel('إيقاف التلاوة'); });
     audio.addEventListener('pause', () => { ayahBtn.setAttribute('aria-pressed', 'false'); setLabel('استمع للآية'); });
     audio.addEventListener('ended', () => {
       ayahBtn.setAttribute('aria-pressed', 'false'); setLabel('استمع للآية');
+      audio.currentTime = 0;
       if (bar) bar.style.width = '0';
     });
     audio.addEventListener('timeupdate', () => {
@@ -815,17 +844,35 @@ const CONFIG = {
   const TARGET = Date.parse(CONFIG.EVENT_ISO);
   const cd = { d: $('cd-d'), h: $('cd-h'), m: $('cd-m'), s: $('cd-s') };
   const pad = (n) => String(n).padStart(2, '0');
+  let counting = false;
+  function countUp() {
+    if (counting || reduce || TARGET <= Date.now()) return;
+    counting = true;
+    const ids = [cd.d, cd.h, cd.m, cd.s];
+    const t0 = performance.now();
+    (function step(t) {
+      const e = 1 - Math.pow(1 - Math.min(1, (t - t0) / 1500), 3);
+      const s = Math.floor(Math.max(0, TARGET - Date.now()) / 1000);
+      [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60]
+        .forEach((v, i) => { const n = Math.round(v * e); ids[i].textContent = i ? pad(n) : n; });
+      if (e < 1) requestAnimationFrame(step); else { counting = false; tick(); }
+    })(t0);
+  }
   function tick() {
+    if (counting) return;
     const left = TARGET - Date.now();
     if (left <= 0) {
       if (cd.d) { cd.d.textContent = '00'; cd.h.textContent = '00'; cd.m.textContent = '00'; cd.s.textContent = '00'; }
       const msg = $('countMsg');
-      if (msg) { msg.hidden = false; msg.textContent = 'ألف مبروك… الفرح بدأ'; }
+      if (msg) {
+        msg.hidden = false;
+        msg.textContent = left > -6 * 3600e3 ? 'الفرح النهارده، مستنيينكم!' : 'تم بحمد الله، ألف مبروك للعروسين';
+      }
       const t = $('tiles'); if (t) t.hidden = true;
       return;
     }
     const s = Math.floor(left / 1000);
-    cd.d.textContent = pad(Math.floor(s / 86400));
+    cd.d.textContent = Math.floor(s / 86400);
     cd.h.textContent = pad(Math.floor((s % 86400) / 3600));
     cd.m.textContent = pad(Math.floor((s % 3600) / 60));
     cd.s.textContent = pad(s % 60);
@@ -868,7 +915,13 @@ const CONFIG = {
   }
   const calBtn = $('calBtn');
   if (calBtn) {
-    calBtn.addEventListener('click', () => {
+    // زي المرجع: رابط جوجل كالندر جاهز، بيفتح على الحدث مملّي في تطبيق التقويم على الأندرويد
+    const gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent('دعوة زفاف أحمد وأميرة')
+      + '&dates=20270311T190000Z/20270311T220000Z'
+      + '&details=' + encodeURIComponent('زفاف أحمد وأميرة — الخميس 11 مارس 2027، الساعة 9 مساءً. وبحضوركم يتم لنا الفرح والسرور')
+      + '&location=' + encodeURIComponent('أمام المنزل، كفر هلال – بركة السبع، المنوفية');
+    function downloadICS() {
       const blob = new Blob(['\ufeff' + buildICS()], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -876,6 +929,12 @@ const CONFIG = {
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       if (mapNote) mapNote.textContent = 'الملف نزل على جهازك، افتحه يضيف الفرح للتقويم';
+    }
+    calBtn.addEventListener('click', () => {
+      // جوجل كالندر هو الأساسي؛ ملف ics احتياطي بس لو المتصفح منع فتح التاب
+      let w = null;
+      try { w = window.open(gcal, '_blank', 'noopener'); } catch (e) { w = null; }
+      if (!w) downloadICS();
     });
   }
 
@@ -986,48 +1045,158 @@ const CONFIG = {
 
   /* ---------------- بتلات ورقية ---------------- */
   const cv = $('petals');
+  let bloomAt = function () {};
+  let startPetals = function () {};
   if (cv && !reduce) {
     const ctx = cv.getContext('2d');
-    let W = 0, H = 0, petals = [];
     const dpr = Math.min(devicePixelRatio || 1, 2);
+    const MAX_BURST = 40;
+    let W = 0, H = 0, raf = null, ambientOn = false;
+    const ambient = [], burst = [], blooms = [];
+    let petalSprite = null, flowerSprite = null;
+
+    // بنرسم البتلة والزهرة مرة واحدة على كانفس مخفي، وبعدها بنرسمهم صور (أرخص من التدرجات كل فريم)
+    function buildSprites() {
+      const s1 = document.createElement('canvas');
+      const R = 40;
+      s1.width = s1.height = R * 2;
+      const g = s1.getContext('2d');
+      const grd = g.createLinearGradient(0, R * 0.3, 0, R * 1.7);
+      grd.addColorStop(0, '#ffffff');
+      grd.addColorStop(0.55, '#f2ddda');
+      grd.addColorStop(1, '#d8a7a2');
+      g.fillStyle = grd;
+      g.beginPath();
+      g.ellipse(R, R, R * 0.5, R * 0.9, 0, 0, Math.PI * 2);
+      g.fill();
+      petalSprite = s1;
+
+      const s2 = document.createElement('canvas');
+      s2.width = s2.height = 160;
+      const h = s2.getContext('2d');
+      for (let i = 0; i < 5; i++) {
+        h.save();
+        h.translate(80, 80);
+        h.rotate((i * Math.PI * 2) / 5);
+        const pg = h.createLinearGradient(0, -60, 0, -2);
+        pg.addColorStop(0, '#ffffff');
+        pg.addColorStop(1, i % 2 ? '#f4dad6' : '#e5bfbb');
+        h.fillStyle = pg;
+        h.beginPath();
+        h.ellipse(0, -32, 19, 30, 0, 0, Math.PI * 2);
+        h.fill();
+        h.restore();
+      }
+      h.fillStyle = '#c9a5a0';
+      h.beginPath(); h.arc(80, 80, 9, 0, Math.PI * 2); h.fill();
+      flowerSprite = s2;
+    }
+
     function size() {
       W = innerWidth; H = innerHeight;
       cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    function seedPetals() {
-      const n = W < 520 ? 8 : 14;
-      petals = Array.from({ length: n }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: 2 + Math.random() * 2.4,
-        vy: 0.14 + Math.random() * 0.3,
-        vx: -0.12 + Math.random() * 0.24,
-        a: Math.random() * Math.PI * 2,
-        va: (-0.5 + Math.random()) * 0.012,
-        o: 0.1 + Math.random() * 0.16,
-      }));
-    }
-    function frame() {
-      ctx.clearRect(0, 0, W, H);
-      petals.forEach((p) => {
-        p.y += p.vy; p.x += p.vx + Math.sin((p.y + p.r * 9) / 90) * 0.22; p.a += p.va;
-        if (p.y - 12 > H) { p.y = -12; p.x = Math.random() * W; }
-        if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.a);
-        ctx.globalAlpha = p.o;
-        ctx.fillStyle = '#c9a5a0';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+    function seedAmbient() {
+      ambient.length = 0;
+      const n = W < 520 ? 12 : 14;
+      for (let i = 0; i < n; i++) ambient.push({
+        x: Math.random() * W, y: Math.random() * H,
+        size: 11 + Math.random() * 13,
+        vy: 0.35 + Math.random() * 0.5,
+        vx: (Math.random() - 0.5) * 0.3,
+        a: Math.random() * 6.28, va: (Math.random() - 0.5) * 0.02,
+        ph: Math.random() * 6.28, o: 0.5 + Math.random() * 0.4,
       });
-      requestAnimationFrame(frame);
     }
-    size(); seedPetals(); frame();
-    addEventListener('resize', () => { size(); seedPetals(); }, { passive: true });
+    function spawnBurst(x, y, count, power) {
+      for (let i = 0; i < count && burst.length < MAX_BURST; i++) {
+        const ang = (i / count) * Math.PI * 2 + Math.random() * 0.5;
+        const sp = (1.4 + Math.random() * 1.9) * power;
+        burst.push({
+          x: x, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 0.9,
+          size: 8 + Math.random() * 7, a: Math.random() * 6.28,
+          va: (Math.random() - 0.5) * 0.22, life: 1, decay: 0.008 + Math.random() * 0.006,
+        });
+      }
+      kick();
+    }
+    function frame(t) {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of ambient) {
+        if (!ambientOn) break;
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(t / 1200 + p.ph) * 0.35;
+        p.a += p.va;
+        if (p.y - 20 > H) { p.y = -20; p.x = Math.random() * W; }
+        if (p.x < -30) p.x = W + 30; else if (p.x > W + 30) p.x = -30;
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.globalAlpha = p.o;
+        ctx.drawImage(petalSprite, -p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+      }
+      for (let i = burst.length - 1; i >= 0; i--) {
+        const p = burst[i];
+        p.vy += 0.045; p.vx *= 0.985;
+        p.x += p.vx; p.y += p.vy; p.a += p.va; p.life -= p.decay;
+        if (p.life <= 0 || p.y > H + 40) { burst.splice(i, 1); continue; }
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.globalAlpha = Math.max(0, p.life) * 0.95;
+        ctx.drawImage(petalSprite, -p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+      }
+      const now = performance.now();
+      for (let i = blooms.length - 1; i >= 0; i--) {
+        const b = blooms[i];
+        const el = (now - b.t0) / 1000;
+        if (el > 0.95) { blooms.splice(i, 1); continue; }
+        const open = easeOutBack(Math.min(1, el / 0.34));
+        const fade = el > 0.55 ? Math.max(0, 1 - (el - 0.55) / 0.4) : 1;
+        const sz = b.size * open;
+        ctx.save();
+        ctx.translate(b.x, b.y - Math.max(0, el - 0.25) * 26);
+        ctx.rotate(b.rot + el * 0.35);
+        ctx.globalAlpha = fade * 0.95;
+        ctx.drawImage(flowerSprite, -sz / 2, -sz / 2, sz, sz);
+        ctx.restore();
+      }
+      const busy = ambientOn || burst.length || blooms.length;
+      raf = busy ? requestAnimationFrame(frame) : null;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    function easeOutBack(t) { const k = 1.70158; return 1 + (k + 1) * Math.pow(t - 1, 3) + k * Math.pow(t - 1, 2); }
+
+    buildSprites();
+    size(); seedAmbient();
+    addEventListener('resize', () => { size(); seedAmbient(); }, { passive: true });
+
+    bloomAt = function (x, y, scale) {
+      blooms.push({ x: x, y: y, size: 46 * (scale || 1), rot: Math.random() * 1.2, t0: performance.now() });
+      spawnBurst(x, y, 8, scale || 1);
+    };
+    startPetals = function () { ambientOn = true; kick(); };
+
+    // أي لمسة: زهرة صغيرة بتتفتح وبتلات بتطلع منها، ما عدا الأزرار واللينكات وحقول الكتابة
+    addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      const t = e.target;
+      if (t && t.closest && t.closest('a, button, input, textarea, select, label, .env, .wish-form')) return;
+      bloomAt(e.clientX, e.clientY, 0.6);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+      else if (ambientOn || burst.length || blooms.length) kick();
+    });
+  }
+
+  // العدّاد يعد من صفر أول ما يبان
+  const tilesEl = $('tiles');
+  if (tilesEl && 'IntersectionObserver' in window) {
+    const io2 = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { io2.disconnect(); countUp(); } });
+    }, { threshold: 0.35 });
+    io2.observe(tilesEl);
   }
 })();
 
