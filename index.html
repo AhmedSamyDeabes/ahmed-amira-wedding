@@ -291,6 +291,9 @@ img,svg{max-width:100%}
 .wish time{flex:none;font-size:12px;color:var(--ink)}
 .wish p{margin:4px 0 0;font-size:15px;line-height:1.75;color:var(--ink-strong);white-space:pre-wrap;overflow-wrap:anywhere}
 .wish-empty{margin:0;text-align:center;font-size:15px;padding-block:8px}
+.wall-head{margin:4px 0 0;text-align:center;font-size:14px;color:var(--ink);letter-spacing:.5px}
+.wall-head:empty{display:none}
+.wish-list{margin-top:2px}
 @keyframes wish-in{from{opacity:0;transform:translateY(10px)}}
 
 /* ---------- بتلات ---------- */
@@ -464,9 +467,11 @@ img,svg{max-width:100%}
     </form>
     <div class="wish-sent" id="wishSent" hidden>
       <b>بعتّ تهنئتك خلاص</b>
-      <p>شكرًا ليك، تهنئتك وصلت لأحمد وأميرة</p>
+      <p>شكرًا ليك، تهنئتك ظهرت في الدفتر</p>
       <p class="mine-text" id="wishMine"></p>
     </div>
+    <p class="wall-head" id="wallCount" data-reveal="up"></p>
+    <div class="wish-list" id="wallList" data-reveal="up"></div>
   </section>
 
   <div class="divider" data-reveal="parts" aria-hidden="true"><span class="ln"></span><svg viewBox="0 0 80 80"></svg><span class="ln"></span></div>
@@ -912,12 +917,16 @@ const CONFIG = {
     });
   }
 
-  /* ---------------- دفتر التهاني ---------------- */
+  /* ---------------- دفتر التهاني (مشترك بين كل الضيوف) ---------------- */
+  // مخزن عام مجاني بدون حساب: كل تهنئة بتتحفظ كمفتاح في نفس المستند،
+  // والكتابة بـ PATCH (merge) فمفيش تهنئة بتمسح تانية لو اتنين بعتوا في نفس اللحظة.
+  const WALL_URL = 'https://mantledb.sh/v2/ahmed-amira-wedding-2027/wall';
   const form = $('wishForm'), nameI = $('wishName'), textI = $('wishText');
   const sendB = $('wishSend'), statusP = $('wishStatus'), countS = $('wishCount');
   const sentBox = $('wishSent'), mineP = $('wishMine');
-  const LOCAL_KEY = 'wd-wishes-v1';
+  const wallBox = $('wallList'), wallCount = $('wallCount');
   const say = (t) => { if (statusP) statusP.textContent = t; };
+  let sending = false;
 
   function showSent(w) {
     if (!form || !sentBox) return;
@@ -925,6 +934,78 @@ const CONFIG = {
     if (mineP) mineP.textContent = w && w.text ? '«' + w.text + '»' : '';
   }
   function showForm() { if (form && sentBox) { form.hidden = false; sentBox.hidden = true; } }
+
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }); } catch (e) { return ''; }
+  }
+
+  function renderWall(obj) {
+    if (!wallBox) return;
+    const items = Object.keys(obj || {})
+      .map((k) => obj[k])
+      .filter((w) => w && typeof w === 'object' && w.text)
+      .sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+    if (wallCount) wallCount.textContent = items.length ? 'تهاني الضيوف (' + items.length + ')' : '';
+    wallBox.innerHTML = '';
+    if (!items.length) {
+      const p = document.createElement('p');
+      p.className = 'wish-empty';
+      p.textContent = 'لسه مفيش تهاني — كن أول واحد يكتب';
+      wallBox.appendChild(p);
+      return;
+    }
+    items.slice(0, 80).forEach((w) => {
+      const art = document.createElement('article');
+      art.className = 'wish';
+      const h = document.createElement('header');
+      const b = document.createElement('b');
+      b.textContent = String(w.name || '').slice(0, 40);
+      const t = document.createElement('time');
+      t.textContent = fmtDate(w.at);
+      h.append(b, t);
+      const p = document.createElement('p');
+      p.textContent = String(w.text || '').slice(0, 400);
+      art.append(h, p);
+      wallBox.appendChild(art);
+    });
+  }
+
+  async function loadWall() {
+    if (!wallBox) return;
+    try {
+      const res = await fetch(WALL_URL, { cache: 'no-store' });
+      if (res.status === 404) { renderWall({}); return; }   // المستند لسه فاضي
+      if (!res.ok) throw new Error('http ' + res.status);
+      const data = await res.json();
+      renderWall(data);
+    } catch (e) {
+      if (wallCount) wallCount.textContent = '';
+      const p = document.createElement('p');
+      p.className = 'wish-empty';
+      p.textContent = 'مش قادرين نجيب التهاني دلوقتي، جرّب تحدّث الصفحة';
+      wallBox.innerHTML = '';
+      wallBox.appendChild(p);
+    }
+  }
+
+  async function postWish(wish) {
+    const payload = JSON.stringify({ [wish.id]: { name: wish.name, text: wish.text, at: wish.at } });
+    let res = await fetch(WALL_URL, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+    });
+    // أول تهنئة: المستند مش موجود بعد، فبننشئه
+    if (res.status === 404) {
+      res = await fetch(WALL_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+      });
+    }
+    if (!res.ok) throw new Error('http ' + res.status);
+    return res.json().catch(() => null);
+  }
 
   if (nameI) nameI.value = store.get('wd-name') || '';
   if (textI && countS) {
@@ -935,73 +1016,39 @@ const CONFIG = {
     if (saved) showSent(saved);
   } catch (e) { /* ignore */ }
 
-  async function sendWish(wish) {
-    if (CONFIG.WISHES_ENDPOINT) {
-      const res = await fetch(CONFIG.WISHES_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(wish),
-      });
-      if (!res.ok) throw new Error('http ' + res.status);
-      return;
+  async function submitWish(e) {
+    if (e) e.preventDefault();
+    if (sending) return;
+    const name = nameI.value.trim(), text = textI.value.trim();
+    if (!name) { say('اكتب اسمك الأول'); nameI.focus(); return; }
+    if (!text) { say('اكتب التهنئة'); textI.focus(); return; }
+    sending = true;
+    sendB.disabled = true; say('بنبعت تهنئتك…');
+    const wish = {
+      id: 'w_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      name: name.slice(0, 40),
+      text: text.slice(0, 400),
+      at: new Date().toISOString(),
+    };
+    try {
+      await postWish(wish);
+      store.set('wd-name', name);
+      store.set('wd-sent', JSON.stringify({ text: wish.text }));
+      say('');
+      showSent(wish);
+      await loadWall();
+    } catch (err) {
+      say('التهنئة ما اتبعتتش، اتأكد من النت وجرّب تاني');
+    } finally {
+      sending = false;
+      sendB.disabled = false;
     }
-    // من غير endpoint: التهنئة بتتحفظ على جهاز الزائر بس
-    let all = [];
-    try { all = JSON.parse(store.get(LOCAL_KEY) || '[]'); } catch (e) { all = []; }
-    all.push(wish);
-    store.set(LOCAL_KEY, JSON.stringify(all));
   }
 
   if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = nameI.value.trim(), text = textI.value.trim();
-      if (!name) { say('اكتب اسمك الأول'); nameI.focus(); return; }
-      if (!text) { say('اكتب التهنئة'); textI.focus(); return; }
-      sendB.disabled = true; say('بنبعت تهنئتك…');
-      const wish = { name: name.slice(0, 40), text: text.slice(0, 400), at: new Date().toISOString() };
-      try {
-        await sendWish(wish);
-        store.set('wd-name', name);
-        store.set('wd-sent', JSON.stringify({ text: wish.text }));
-        say(''); showSent(wish);
-      } catch (err) {
-        say('التهنئة ما اتبعتتش، اتأكد من النت وجرّب تاني');
-      } finally {
-        sendB.disabled = false;
-      }
-    });
-  }
-
-  // لو فيه endpoint وعرض الحيط متفعّل: نجيب تهاني الضيوف ونعرضها
-  async function loadWall() {
-    if (!CONFIG.WISHES_ENDPOINT || !CONFIG.WISHES_SHOW_WALL) return;
-    const sec = document.querySelector('.wishes');
-    if (!sec) return;
-    try {
-      const res = await fetch(CONFIG.WISHES_ENDPOINT);
-      const list = await res.json();
-      if (!Array.isArray(list) || !list.length) return;
-      let box = sec.querySelector('.wish-list');
-      if (!box) {
-        box = document.createElement('div');
-        box.className = 'wish-list';
-        sec.insertBefore(box, form);
-      }
-      box.innerHTML = '';
-      list.slice(-60).reverse().forEach((w) => {
-        const item = document.createElement('article');
-        item.className = 'wish';
-        const h = document.createElement('header');
-        const b = document.createElement('b'); b.textContent = String(w.name || '').slice(0, 40);
-        const t = document.createElement('time');
-        try { t.textContent = new Date(w.at).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }); } catch (e) { t.textContent = ''; }
-        h.append(b, t);
-        const p = document.createElement('p'); p.textContent = String(w.text || '').slice(0, 400);
-        item.append(h, p);
-        box.appendChild(item);
-      });
-    } catch (e) { /* الحيط مش شرط */ }
+    form.addEventListener('submit', submitWish);
+    // على الموبايل أحيانًا الضغطة بتتبلع وهي بترفع الكيبورد — الزرار بيشتغل لوحده كمان
+    if (sendB) sendB.addEventListener('click', (e) => { if (e.detail === 0) submitWish(e); });
   }
   loadWall();
 
