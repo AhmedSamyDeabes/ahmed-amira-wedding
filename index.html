@@ -467,7 +467,7 @@ img,svg{max-width:100%}
     </form>
     <div class="wish-sent" id="wishSent" hidden>
       <b>بعتّ تهنئتك خلاص</b>
-      <p>شكرًا ليك، تهنئتك ظهرت في الدفتر</p>
+      <p>شكرًا ليك، تهنئتك وصلت وهتظهر في الدفتر بعد المراجعة</p>
       <p class="mine-text" id="wishMine"></p>
     </div>
     <p class="wall-head" id="wallCount" data-reveal="up"></p>
@@ -944,7 +944,7 @@ const CONFIG = {
     if (!wallBox) return;
     const items = Object.keys(obj || {})
       .map((k) => obj[k])
-      .filter((w) => w && typeof w === 'object' && w.text)
+      .filter((w) => w && typeof w === 'object' && w.text && w.approved !== false)
       .sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
     if (wallCount) wallCount.textContent = items.length ? 'تهاني الضيوف (' + items.length + ')' : '';
     wallBox.innerHTML = '';
@@ -990,7 +990,7 @@ const CONFIG = {
   }
 
   async function postWish(wish) {
-    const payload = JSON.stringify({ [wish.id]: { name: wish.name, text: wish.text, at: wish.at } });
+    const payload = JSON.stringify({ [wish.id]: { name: wish.name, text: wish.text, at: wish.at, approved: false } });
     let res = await fetch(WALL_URL, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
