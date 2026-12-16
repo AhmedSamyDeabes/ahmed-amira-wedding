@@ -936,7 +936,8 @@ const CONFIG = {
   function showForm() { if (form && sentBox) { form.hidden = false; sentBox.hidden = true; } }
 
   function fmtDate(iso) {
-    try { return new Date(iso).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }); } catch (e) { return ''; }
+    // أرقام لاتينية زي باقي الصفحة
+    try { return new Date(iso).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' }); } catch (e) { return ''; }
   }
 
   function renderWall(obj) {
