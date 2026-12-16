@@ -440,7 +440,7 @@ img,svg{max-width:100%}
     <div class="drow" data-reveal="side" style="--i:4"><span class="dic" data-icon="venue"></span><div><b>أمام المنزل</b><span>كفر هلال – بركة السبع، المنوفية</span></div></div>
     <div class="actions">
       <a class="btn primary" data-reveal="up" id="mapLink" href="https://maps.app.goo.gl/QWXCJpdRdTJodbXw8?g_st=ac" target="_blank" rel="noopener"><span data-icon="pin"></span>افتح اللوكيشن</a>
-      <button class="btn" data-reveal="up" id="calBtn" type="button"><span data-icon="cal"></span>أضف للتقويم</button>
+      <a class="btn" data-reveal="up" id="calBtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%AF%D8%B9%D9%88%D8%A9%20%D8%B2%D9%81%D8%A7%D9%81%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%88%D8%A3%D9%85%D9%8A%D8%B1%D8%A9&amp;dates=20270311T190000Z/20270311T220000Z&amp;details=%D8%B2%D9%81%D8%A7%D9%81%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%88%D8%A3%D9%85%D9%8A%D8%B1%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3%2011%20%D9%85%D8%A7%D8%B1%D8%B3%202027%D8%8C%20%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9%209%20%D9%85%D8%B3%D8%A7%D8%A1%D9%8B.%20%D9%88%D8%A8%D8%AD%D8%B6%D9%88%D8%B1%D9%83%D9%85%20%D9%8A%D8%AA%D9%85%20%D9%84%D9%86%D8%A7%20%D8%A7%D9%84%D9%81%D8%B1%D8%AD%20%D9%88%D8%A7%D9%84%D8%B3%D8%B1%D9%88%D8%B1&amp;location=%D8%A3%D9%85%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D8%8C%20%D9%83%D9%81%D8%B1%20%D9%87%D9%84%D8%A7%D9%84%20%E2%80%93%20%D8%A8%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%B3%D8%A8%D8%B9%D8%8C%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D9%81%D9%8A%D8%A9" target="_blank" rel="noopener"><span data-icon="cal"></span>أضف للتقويم</a>
       <button class="btn" data-reveal="up" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>شارك الدعوة</button>
     </div>
     <p class="note" id="mapNote" role="status"></p>
@@ -898,49 +898,6 @@ const CONFIG = {
         if (mapNote) mapNote.textContent = 'اللوكيشن هيتبعت لحضرتك قبل الفرح إن شاء الله';
       });
     }
-  }
-
-  function icsStamp(iso) {
-    return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  }
-  function buildICS() {
-    const lines = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wedding Invitation//AR//EN',
-      'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
-      'UID:' + Date.now() + '@wedding',
-      'DTSTAMP:' + icsStamp(new Date().toISOString()),
-      'DTSTART:' + icsStamp(CONFIG.EVENT_ISO),
-      'DTEND:' + icsStamp(CONFIG.EVENT_END_ISO),
-      'SUMMARY:' + CONFIG.EVENT_TITLE,
-      'LOCATION:' + CONFIG.EVENT_PLACE,
-      'DESCRIPTION:يسعدنا حضوركم',
-      'END:VEVENT', 'END:VCALENDAR',
-    ];
-    return lines.join('\r\n');
-  }
-  const calBtn = $('calBtn');
-  if (calBtn) {
-    // زي المرجع: رابط جوجل كالندر جاهز، بيفتح على الحدث مملّي في تطبيق التقويم على الأندرويد
-    const gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-      + '&text=' + encodeURIComponent('دعوة زفاف أحمد وأميرة')
-      + '&dates=20270311T190000Z/20270311T220000Z'
-      + '&details=' + encodeURIComponent('زفاف أحمد وأميرة — الخميس 11 مارس 2027، الساعة 9 مساءً. وبحضوركم يتم لنا الفرح والسرور')
-      + '&location=' + encodeURIComponent('أمام المنزل، كفر هلال – بركة السبع، المنوفية');
-    function downloadICS() {
-      const blob = new Blob(['\ufeff' + buildICS()], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'wedding-ahmed-amira.ics';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-      if (mapNote) mapNote.textContent = 'الملف نزل على جهازك، افتحه يضيف الفرح للتقويم';
-    }
-    calBtn.addEventListener('click', () => {
-      // جوجل كالندر هو الأساسي؛ ملف ics احتياطي بس لو المتصفح منع فتح التاب
-      let w = null;
-      try { w = window.open(gcal, '_blank', 'noopener'); } catch (e) { w = null; }
-      if (!w) downloadICS();
-    });
   }
 
   const shareBtn = $('shareBtn');
