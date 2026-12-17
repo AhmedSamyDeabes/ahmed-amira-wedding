@@ -36,6 +36,7 @@
   --paper:#f7f5f2;
   --ink:#857d75;
   --ink-strong:#5d564e;
+  --ink-card:#1c1917;
   --blush:#b48a84;
   --line:#d4cdc5;
   --display:'Aref Ruqaa','Amiri',serif;
@@ -145,16 +146,16 @@ img,svg{max-width:100%}
 .card-wrap{position:relative;width:100%;max-width:100%;aspect-ratio:540/960;border-radius:18px;overflow:hidden;
   box-shadow:0 20px 50px rgba(70,60,50,.2);will-change:transform}
 .card{position:absolute;top:0;left:0;width:540px;height:960px;transform-origin:top left;transform:scale(var(--s,1));
-  background:radial-gradient(ellipse at 50% 48%,#f8f7f5 0%,#eeece9 55%,#dedad5 100%);color:#8e877f}
+  background:radial-gradient(ellipse at 50% 48%,#f8f7f5 0%,#eeece9 55%,#dedad5 100%);color:var(--ink-card)}
 .card svg#deco{position:absolute;inset:0;width:540px;height:960px}
 .content{position:absolute;left:50px;right:50px;top:262px;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center}
-.dua{font-family:var(--display);font-weight:700;font-size:22px;color:#a29a91;text-shadow:0 1px 0 #fff,0 2px 3px rgba(80,70,60,.2)}
+.dua{font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink-card);text-shadow:0 1px 0 rgba(255,255,255,.45)}
 .small{font-size:15px;letter-spacing:1px;margin-top:18px}
 .invite{font-size:17px;font-weight:500;margin-top:6px;letter-spacing:.5px}
 .names{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;width:100%}
 .person{display:flex;flex-direction:column;align-items:center}
-.role{font-size:14px;letter-spacing:2px;color:#a59e96}
-.nm{font-family:var(--display);font-size:56px;line-height:1.3;color:#9a9189;text-shadow:0 1px 0 #fff,0 3px 6px rgba(80,70,60,.22)}
+.role{font-size:14px;letter-spacing:2px;color:var(--ink-card)}
+.nm{font-family:var(--display);font-size:56px;line-height:1.3;color:var(--ink-card);text-shadow:0 1px 0 rgba(255,255,255,.5)}
 .mid{display:flex;flex-direction:column;align-items:center;padding:0 6px}
 .mid .and{font-family:var(--display);font-size:30px;color:#c79c98;line-height:1}
 .mid i{display:block;width:1px;height:22px;background:#cbbfb6}
@@ -164,10 +165,10 @@ img,svg{max-width:100%}
 .col+.col{border-right:1px solid #cfc8c0}
 .col .ic{width:24px;height:24px;color:#9d958d;margin-bottom:4px}
 .col .ic svg{width:100%;height:100%}
-.col b{font-weight:500;font-size:15px;color:#8a827a}
-.col span{font-size:14px;color:#9e978f;line-height:normal}
+.col b{font-weight:500;font-size:15px;color:var(--ink-card)}
+.col span{font-size:14px;color:var(--ink-card);line-height:normal}
 .col span:empty{display:none}
-.close{margin-top:30px;font-family:var(--display);font-weight:700;font-size:23px;color:#a29a91;text-shadow:0 1px 0 #fff,0 2px 3px rgba(80,70,60,.2)}
+.close{margin-top:30px;font-family:var(--display);font-weight:700;font-size:23px;color:var(--ink-card);text-shadow:0 1px 0 rgba(255,255,255,.45)}
 
 /* حركات الكارت، بتبدأ لما الظرف يتفتح */
 .grow{transform-box:fill-box;transform-origin:center}
@@ -260,20 +261,34 @@ img,svg{max-width:100%}
 .divider.sr.in .ln,.divider.sr.in svg{opacity:1;transform:none}
 
 /* ---------- تلميح التمرير ---------- */
-/* إشارة السكرول: شريط صغير ثابت تحت الشاشة يلفت النظر لتحت وبيختفي أول ما ينزل */
-.scroll-hint{position:fixed;z-index:40;inset-inline:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));
-  width:max-content;max-width:calc(100% - 32px);margin-inline:auto;
-  display:flex;align-items:center;gap:8px;pointer-events:none;
-  padding:9px 18px;border:1px solid rgba(180,138,132,.45);border-radius:999px;
-  background:rgba(247,245,242,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  box-shadow:0 6px 20px rgba(93,86,78,.14);
-  font-size:14px;color:var(--ink-strong);letter-spacing:.2px;
-  opacity:0;transition:opacity .5s ease,transform .5s ease}
+/* إشارة السكرول: شريط صغير فوق شريط المتصفح السفلي، بيلفت النظر لتحت وبيختفي أول ما ينزل.
+   الحاوية بتاخد ارتفاع الفيوپورت اللي باين فعلاً (dvh + visualViewport من الجافاسكربت)
+   عشان متستخبّاش ورا شريط العنوان في أندرويد ولا تحت الـ safe area في الآيفون. */
+.scroll-hint{position:fixed;z-index:40;top:0;left:0;right:0;height:100vh;height:100dvh;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;pointer-events:none;
+  padding:0 16px calc(env(safe-area-inset-bottom,0px) + 26px);
+  opacity:0;transition:opacity .5s ease}
+.scroll-hint-pill{display:flex;align-items:center;gap:8px;max-width:100%;
+  padding:10px 20px;border:1px solid rgba(180,138,132,.45);border-radius:999px;
+  background:rgba(247,245,242,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 6px 20px rgba(93,86,78,.16);
+  font-size:14.5px;color:var(--ink-strong);letter-spacing:.2px;
+  transition:transform .5s ease}
 body:not(.locked) .scroll-hint{animation:hint-in .8s ease .5s both}
-body:not(.locked) .scroll-hint.hide{animation:none;opacity:0;transform:translateY(14px)}
+body:not(.locked) .scroll-hint.hide{animation:none;opacity:0}
+body:not(.locked) .scroll-hint.hide .scroll-hint-pill{transform:translateY(16px)}
 .scroll-hint svg{width:20px;height:20px;flex:none;color:var(--blush);animation:nudge 1.5s ease-in-out infinite}
-.scroll-hint.hide{opacity:0;transform:translateY(14px);animation:none}
-@keyframes hint-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* إيد صغيرة بتتحرك لتحت زي ما حد بيسحب الصفحة — هادية وبطيئة */
+.scroll-hint-hand{width:38px;height:38px;color:var(--ink-strong);opacity:0;
+  animation:hand-drag 2.8s cubic-bezier(.4,0,.6,1) infinite}
+.scroll-hint-hand svg{width:100%;height:100%;display:block;animation:none}
+@keyframes hand-drag{
+  0%{transform:translateY(-14px);opacity:0}
+  25%{opacity:.72}
+  62%{transform:translateY(3px);opacity:.62}
+  80%{transform:translateY(3px);opacity:0}
+  100%{transform:translateY(-14px);opacity:0}}
+@keyframes hint-in{from{opacity:0}to{opacity:1}}
 @keyframes nudge{50%{transform:translateY(6px)}}
 
 /* ---------- دفتر التهاني ---------- */
@@ -311,7 +326,8 @@ body:not(.locked) .scroll-hint.hide{animation:none;opacity:0;transform:translate
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
 @media (prefers-reduced-motion:reduce){
-  .play .grow,.play .rise,.play .write,.gate-hint svg,.scroll-hint svg,.wish,.tile.sr.in b{animation:none}
+  .play .grow,.play .rise,.play .write,.gate-hint svg,.scroll-hint svg,.scroll-hint-hand,.wish,.tile.sr.in b{animation:none}
+  .scroll-hint-hand{opacity:.55}
   .env-flap,.env-letter,.seal,.gate{transition-duration:.01s}
   .gate .in,.gate .gate-deco.in,.gate .env.in,.seal::before{animation:none}
   .sr{transition-duration:.01s}
@@ -414,8 +430,10 @@ body:not(.locked) .scroll-hint.hide{animation:none;opacity:0;transform:translate
     </div>
   </div>
 
-  <div class="scroll-hint" id="scrollHint" aria-hidden="true">اسحب لتحت لباقي التفاصيل
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+    <span class="scroll-hint-hand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74a5 5 0 0 0-10 0c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6a1.5 1.5 0 0 0-3 0v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span>
+    <span class="scroll-hint-pill">اسحب لتحت لباقي التفاصيل
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
   </div>
 
   <div class="divider" data-reveal="parts" aria-hidden="true"><span class="ln"></span><svg viewBox="0 0 80 80"></svg><span class="ln"></span></div>
@@ -831,6 +849,20 @@ const CONFIG = {
   }, { passive: true });
 
   const hint = $('scrollHint');
+  // شريط المتصفح السفلي في أندرويد بيغطي آخر الصفحة، فبنحط الشريط على قد الجزء اللي باين
+  function fitCue() {
+    const vv = window.visualViewport;
+    if (!hint || !vv) return;
+    hint.style.top = Math.round(vv.offsetTop) + 'px';
+    hint.style.height = Math.round(vv.height) + 'px';
+  }
+  fitCue();
+  addEventListener('resize', fitCue);
+  addEventListener('orientationchange', fitCue);
+  if (window.visualViewport) {
+    visualViewport.addEventListener('resize', fitCue);
+    visualViewport.addEventListener('scroll', fitCue);
+  }
   const hideHint = () => { if (hint && !hint.classList.contains('hide')) hint.classList.add('hide'); };
   addEventListener('scroll', () => { if (scrollY > 40) hideHint(); }, { passive: true });
   addEventListener('touchmove', hideHint, { passive: true, once: true });
