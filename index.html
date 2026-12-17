@@ -265,7 +265,7 @@ img,svg{max-width:100%}
    الحاوية بتاخد ارتفاع الفيوپورت اللي باين فعلاً (dvh + visualViewport من الجافاسكربت)
    عشان متستخبّاش ورا شريط العنوان في أندرويد ولا تحت الـ safe area في الآيفون. */
 .scroll-hint{position:fixed;z-index:40;top:0;left:0;right:0;height:100vh;height:100dvh;
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;pointer-events:none;
   padding:0 16px calc(env(safe-area-inset-bottom,0px) + 26px);
   opacity:0;transition:opacity .5s ease}
 .scroll-hint-pill{display:flex;align-items:center;gap:8px;max-width:100%;
@@ -416,16 +416,16 @@ body:not(.locked) .scroll-hint.hide .scroll-hint-pill{transform:translateY(16px)
         <div class="invite rise" style="--d:1.1s">نتشرف بدعوتكم لحضور زفاف</div>
         <div class="names">
           <div class="person"><span class="role rise" style="--d:1.3s">العريس</span><span class="nm write" style="--d:1.5s">أحمد</span></div>
-          <div class="mid rise" style="--d:2.4s"><i></i><span class="and">و</span><i></i></div>
-          <div class="person"><span class="role rise" style="--d:1.3s">العروسة</span><span class="nm write" style="--d:4.1s">أميرة</span></div>
+          <div class="mid rise" style="--d:1.5s"><i></i><span class="and">و</span><i></i></div>
+          <div class="person"><span class="role rise" style="--d:1.3s">العروسة</span><span class="nm write" style="--d:1.5s">أميرة</span></div>
         </div>
-        <div class="when rise" style="--d:3.4s">وذلك بمشيئة الله تعالى يوم الخميس</div>
+        <div class="when rise" style="--d:3.6s">وذلك بمشيئة الله تعالى يوم الخميس</div>
         <div class="info">
-          <div class="col rise" style="--d:3.7s"><div class="ic" data-icon="cal"></div><b dir="ltr">11 | 3 | 2027</b><span>3 شوال 1448 هـ</span></div>
-          <div class="col rise" style="--d:3.9s"><div class="ic" data-icon="venue"></div><b>أمام المنزل</b><span>كفر هلال – بركة السبع</span></div>
-          <div class="col rise" style="--d:4.1s"><div class="ic" data-icon="clock"></div><b>الساعة 9 مساءً</b><span>بعد صلاة العشاء</span></div>
+          <div class="col rise" style="--d:3.9s"><div class="ic" data-icon="cal"></div><b dir="ltr">11 | 3 | 2027</b><span>3 شوال 1448 هـ</span></div>
+          <div class="col rise" style="--d:4.1s"><div class="ic" data-icon="venue"></div><b>أمام المنزل</b><span>كفر هلال – بركة السبع</span></div>
+          <div class="col rise" style="--d:4.3s"><div class="ic" data-icon="clock"></div><b>الساعة 9 مساءً</b><span>بعد صلاة العشاء</span></div>
         </div>
-        <div class="close rise" style="--d:4.5s">وبحضوركم يتم لنا الفرح والسرور</div>
+        <div class="close rise" style="--d:4.7s">وبحضوركم يتم لنا الفرح والسرور</div>
       </div>
     </div>
   </div>
